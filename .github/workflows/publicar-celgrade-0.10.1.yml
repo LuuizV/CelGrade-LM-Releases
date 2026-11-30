@@ -1,0 +1,59 @@
+name: Publicar CelGrade LM 0.10.1
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publicar-celgrade-0.10.1.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Confirmar validação da revisão de origem
+        shell: pwsh
+        run: |
+          $r=Invoke-RestMethod 'https://api.github.com/repos/LuuizV/CelGrade-LM/actions/runs/46353586393'
+          if($r.head_sha -ne '6078511b18a7534087094eff5a9c7ebde71d5d07' -or $r.conclusion -ne 'success'){throw 'Compilação de origem não validada.'}
+      - uses: actions/checkout@v4
+        with:
+          repository: LuuizV/CelGrade-LM
+          ref: 6078511b18a7534087094eff5a9c7ebde71d5d07
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: node tests/legacy-backup.cjs
+      - run: npm run test:visual
+      - name: Renderizar PDF
+        shell: powershell
+        run: .\tests\visual-pdf.ps1
+      - run: npm run package:win
+      - name: Verificar instalador e atalhos
+        shell: powershell
+        run: .\tests\windows-install.ps1
+      - name: Conferir arquivos e checksum
+        shell: pwsh
+        run: |
+          $files = @('release/CelGrade-LM-Setup-0.10.1.exe','release/CelGrade-LM-Setup-0.10.1.exe.blockmap','release/latest.yml')
+          foreach($file in $files){if(-not (Test-Path $file)){throw "Arquivo obrigatório ausente: $file"}}
+          $meta = Get-Content 'release/latest.yml' -Raw
+          if($meta -notmatch '(?m)^version:\s*0\.10\.1\s*$' -or $meta -notmatch 'CelGrade-LM-Setup-0\.10\.1\.exe'){throw 'Metadados incorretos'}
+          $stream=[IO.File]::OpenRead((Resolve-Path $files[0]).Path)
+          $sha=[Security.Cryptography.SHA512]::Create()
+          try{$hash=[Convert]::ToBase64String($sha.ComputeHash($stream))}finally{$stream.Dispose();$sha.Dispose()}
+          if(-not $meta.Contains($hash)){throw 'Checksum do instalador diverge'}
+      - name: Publicar release estável
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: LuuizV/CelGrade-LM-Releases
+        run: |
+          gh release create v0.10.1 "release/CelGrade-LM-Setup-0.10.1.exe" "release/CelGrade-LM-Setup-0.10.1.exe.blockmap" "release/latest.yml" --repo "$env:GH_REPO" --title "CelGrade LM 0.10.1" --notes "Novo PDF institucional com células brancas, blocos mesclados, coluna de sábado e relação de disciplinas e professores; exportação Word editável, botões Salvar PDF e Salvar Word, jasmim transparente no cabeçalho. Revisão validada: 6078511b18a7534087094eff5a9c7ebde71d5d07." --latest
+          if($LASTEXITCODE -ne 0){throw 'Falha na publicação'}
