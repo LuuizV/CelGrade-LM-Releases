@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: LuuizV/CelGrade-LM
-          ref: 1a4291f5d258c345bfb2bf85df9fa8cac36e4357
+          ref: d3973f755c99468d63d510d7c1082e31eefed0bf
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
