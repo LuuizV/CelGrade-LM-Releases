@@ -5,7 +5,7 @@
 </p>
 
 <p align="center"><strong>Menos conflitos. Mais possibilidades.</strong></p>
-<p align="center">Instaladores e atualizações do CelGrade LM para Windows x64.</p>
+<p align="center">Instaladores e atualizações oficiais do CelGrade LM para Windows x64.</p>
 
 <p align="center">
   <a href="https://github.com/LuuizV/CelGrade-LM-Releases/releases/latest"><img src="https://img.shields.io/github/v/release/LuuizV/CelGrade-LM-Releases?label=%C3%BAltima%20vers%C3%A3o" alt="Última versão publicada"></a>
@@ -16,45 +16,52 @@
 
 **[Acessar a última versão estável](https://github.com/LuuizV/CelGrade-LM-Releases/releases/latest)**
 
-1. Abra o link acima e encontre a seção **Assets** da versão publicada.
+1. Abra o link acima e encontre a seção **Assets**.
 2. Baixe o arquivo `CelGrade-LM-Setup-<versão>.exe`.
-3. Execute o instalador no **Windows x64** e abra o CelGrade LM pelo atalho criado.
+3. Execute o instalador no Windows x64 e abra o aplicativo pelo atalho criado.
 
-Os arquivos `.blockmap` e `latest.yml` são metadados técnicos utilizados pelo sistema de atualização. Para instalar manualmente, normalmente basta baixar o instalador `.exe`.
+Os arquivos `.blockmap` e `latest.yml` são metadados utilizados pelo atualizador. Para uma instalação manual, normalmente basta o instalador EXE. Não é necessário instalar Python, Node.js ou banco de dados separadamente.
 
-> **Segurança:** o instalador ainda não é assinado digitalmente com um certificado Authenticode. O Windows pode indicar editor desconhecido. Confira a origem do arquivo e não desative as proteções do sistema.
+> **Segurança:** o instalador ainda não possui assinatura digital Authenticode. O Windows pode indicar editor desconhecido. Confira a origem do arquivo e não desative as proteções do sistema.
 
 ## O que é o CelGrade LM?
 
-O **CelGrade LM** é um aplicativo para apoiar a organização de horários acadêmicos. Permite cadastrar salas, professores, disciplinas, turmas e ofertas; gerar e revisar alternativas de grade; identificar conflitos; verificar a compatibilidade de horários para formandos; e exportar o resultado em PDF.
+O CelGrade LM é um aplicativo desktop para planejamento de horários acadêmicos, desenvolvido com Electron, TypeScript, SQLite e um solucionador CP-SAT (Google OR-Tools).
 
-Os cadastros e as grades são mantidos **localmente no computador**. Para conhecer as funcionalidades, a arquitetura e as instruções de uso, consulte o **[repositório principal do projeto](https://github.com/LuuizV/CelGrade-LM)**.
+Entre suas funcionalidades estão a geração e comparação de alternativas de grade, os cadastros de professores, salas, disciplinas, turmas e ofertas, a gestão de horários matutinos e vespertinos, a divisão de práticas e rodízios, a análise de formandos, a edição manual com cadeados e avisos de conflitos e a exportação de horários em **PDF e Word (DOCX)**.
 
-## Atualizações sem perder o trabalho
+O planejamento é executado localmente, sem exigir conta online ou servidor remoto. O aplicativo auxilia a organização acadêmica; os resultados devem ser revisados pelo responsável.
 
-O aplicativo instalado pode consultar novas versões. O download exige autorização do usuário e a instalação também depende de confirmação. Antes de instalar uma atualização pelo aplicativo, ele cria um backup JSON na pasta `backups-atualizacao`, dentro do diretório de dados do usuário.
+## Versão de referência: 1.7.3
 
-Os dados acadêmicos continuam armazenados na pasta de dados local, separada dos arquivos do instalador. Mesmo assim, **exporte um backup JSON externo antes de atualizar**, especialmente ao migrar de versões antigas.
+- Blocos teóricos da mesma oferta distribuídos em dias diferentes, preservando as regras próprias das práticas.
+- Disponibilidade e conflitos de todos os docentes associados à oferta considerados na geração e na edição.
+- Funcionalidades de práticas divididas, rodízios e exportações PDF e Word preservadas.
 
-**Vindo da versão 0.3 portátil?** Exporte o backup na versão antiga e feche o programa antes de migrar para o instalador. Depois de instalar, confira os cadastros e as grades; se necessário, restaure o arquivo na seção **Dados e backup**.
+Consulte [todas as releases](https://github.com/LuuizV/CelGrade-LM-Releases/releases) para obter as notas da versão mais recente e as versões anteriores. O [código da versão 1.7.3](https://github.com/LuuizV/CelGrade-LM/tree/f71397bb54331c7809849409b513150185f5ade8) corresponde à revisão usada na publicação.
 
-Sem internet, o CelGrade LM continua disponível para uso local; somente a verificação e obtenção de novas versões dependem de conexão.
+## Atualizações e preservação dos dados
 
-## Histórico de versões
+O aplicativo pode consultar novas versões pelo GitHub. O download e a instalação dependem do consentimento do usuário. Antes da instalação pelo atualizador, é criado um backup JSON na pasta `backups-atualizacao`, no diretório local de dados.
 
-Cada release traz sua própria descrição e os arquivos de instalação correspondentes. O histórico detalhado de mudanças também está disponível no [`changelog.json` do código-fonte](https://github.com/LuuizV/CelGrade-LM/blob/main/changelog.json).
+O banco acadêmico permanece separado dos arquivos do programa. Recomenda-se exportar um backup JSON externo antes de atualizar, especialmente ao migrar de versões antigas.
 
-**[Ver todas as versões](https://github.com/LuuizV/CelGrade-LM-Releases/releases)**
+**Vindo da versão portátil 0.3?** Exporte o backup na versão antiga, feche o aplicativo e instale a versão atual. Confira os cadastros e, caso necessário, restaure o backup em **Dados e backup**.
+
+O planejamento permanece disponível offline; a verificação e o download de atualizações exigem internet.
 
 ## Suporte e documentação
 
-- **[Página do projeto e funcionalidades](https://github.com/LuuizV/CelGrade-LM)**
-- **[Guia de uso](https://github.com/LuuizV/CelGrade-LM/blob/main/docs/GUIA-DE-USO.md)**
-- **[Documentação de arquitetura](https://github.com/LuuizV/CelGrade-LM/blob/main/docs/ARQUITETURA.md)**
-- **[Relatar erros ou sugerir melhorias](https://github.com/LuuizV/CelGrade-LM/issues)**
+- [Página principal e funcionalidades](https://github.com/LuuizV/CelGrade-LM)
+- [Código da versão 1.7.3](https://github.com/LuuizV/CelGrade-LM/tree/f71397bb54331c7809849409b513150185f5ade8)
+- [Histórico de mudanças](https://github.com/LuuizV/CelGrade-LM/blob/f71397bb54331c7809849409b513150185f5ade8/CHANGELOG.md)
+- [Guia de uso](https://github.com/LuuizV/CelGrade-LM/blob/f71397bb54331c7809849409b513150185f5ade8/docs/GUIA-DE-USO.md) e [arquitetura](https://github.com/LuuizV/CelGrade-LM/blob/f71397bb54331c7809849409b513150185f5ade8/docs/ARQUITETURA.md) (documentação complementar de diferentes etapas do projeto).
+- [Relatar erros ou sugerir melhorias](https://github.com/LuuizV/CelGrade-LM/issues)
 
-**Privacidade:** não envie bancos SQLite, backups acadêmicos nem dados pessoais de formandos nas issues. Use dados fictícios para reproduzir problemas.
+**Privacidade:** não publique bancos SQLite, backups acadêmicos ou dados pessoais de estudantes e professores nas issues. Use dados fictícios para reproduzir problemas.
 
-Este repositório é dedicado à **distribuição do aplicativo**; o desenvolvimento está no [CelGrade-LM](https://github.com/LuuizV/CelGrade-LM).
+## Autoria
 
-**Autoria:** Luiz Jirardi, Marcus Filho.
+**Luiz Vicente Gomes Jirardi** e **Marcus Vinicius Magalhães França Filho**, estudantes de Ciência da Computação da Universidade Estadual do Sudoeste da Bahia (UESB). Projeto desenvolvido com o incentivo do professor **Roque Mendes Prado Trindade**, no âmbito da disciplina de Análise de Algoritmos.
+
+Este repositório é dedicado à distribuição do aplicativo; o desenvolvimento está no [CelGrade-LM](https://github.com/LuuizV/CelGrade-LM).
