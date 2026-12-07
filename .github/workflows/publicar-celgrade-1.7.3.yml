@@ -1,0 +1,78 @@
+name: Publicar CelGrade LM 1.7.3
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publicar-celgrade-1.7.3.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: celgrade-release-1.7.3
+  cancel-in-progress: false
+
+jobs:
+  validar:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: LuuizV/CelGrade-LM
+          ref: 9a55b7aab69e99c3e55100fc19baedc9b59596ab
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r solver/requirements.txt
+      - run: npm ci
+      - run: npm run build:solver
+      - run: npm test
+      - run: npm run test:solver
+      - run: node tests/legacy-backup.cjs
+      - run: npm run package:win
+      - name: Conferir instalador e metadados
+        shell: pwsh
+        run: |
+          $setup = 'release/CelGrade-LM-Setup-1.7.3.exe'
+          $metadata = Get-Content 'release/latest.yml' -Raw
+          $hash = [Convert]::ToBase64String([Convert]::FromHexString((Get-FileHash $setup -Algorithm SHA512).Hash))
+          if ($metadata -notmatch '(?m)^version:\s*1\.7\.3\s*$' -or
+              $metadata -notmatch 'CelGrade-LM-Setup-1\.7\.3\.exe' -or
+              -not $metadata.Contains($hash) -or -not (Test-Path "$setup.blockmap")) {
+            throw 'O instalador e os metadados do atualizador não correspondem.'
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: celgrade-1.7.3
+          path: |
+            release/CelGrade-LM-Setup-1.7.3.exe
+            release/CelGrade-LM-Setup-1.7.3.exe.blockmap
+            release/latest.yml
+          if-no-files-found: error
+  publicar:
+    needs: validar
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: celgrade-1.7.3
+      - name: Publicar versão estável
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: LuuizV/CelGrade-LM-Releases
+        run: |
+          gh release create v1.7.3 CelGrade-LM-Setup-1.7.3.exe CelGrade-LM-Setup-1.7.3.exe.blockmap latest.yml \
+            --title "CelGrade LM 1.7.3" \
+            --notes "Blocos teóricos da mesma oferta em dias diferentes. Disponibilidade e conflitos de todos os docentes da oferta são considerados na geração e na edição. Práticas preservadas." \
+            --latest
